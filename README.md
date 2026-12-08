@@ -1,8 +1,34 @@
+<div align="center">
+
+<img src="src-tauri/icons/torflow-10e.svg" width="96" height="96" alt="TorFlow Logo" />
+
 # TorFlow
 
-**TorFlow** is a lightweight, native Windows desktop privacy client powered by an embedded, enhanced **Arti** (the official Rust implementation of Tor), built with **Tauri 2**, **Rust**, and **React**.
+**A lightweight, native Windows desktop Tor client powered by an embedded, enhanced [Arti](https://gitlab.torproject.org/tpo/core/arti) kernel.**
 
-Instead of wrapping an external `tor.exe` or `arti.exe` child process over a double loopback hop, TorFlow embeds `arti-client` and `tor-circmgr` directly in-process and adds kernel-level circuit resilience, exit country policy control, and dual-protocol local proxying—all while strictly preserving Tor's 3-hop anonymity model and fail-closed safety guarantees.
+[![Release](https://img.shields.io/github/v/release/Hitiyity/TorFlow?color=22c55e&style=flat-square)](https://github.com/Hitiyity/TorFlow/releases/latest)
+[![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078d4?style=flat-square)](https://github.com/Hitiyity/TorFlow/releases/latest)
+[![Engine](https://img.shields.io/badge/engine-Arti%200.48%20(Rust)-f97316?style=flat-square)](https://gitlab.torproject.org/tpo/core/arti)
+[![Framework](https://img.shields.io/badge/UI-Tauri%202%20%2B%20React-38bdf8?style=flat-square)](https://v2.tauri.app/)
+[![License](https://img.shields.io/badge/license-MIT-a855f7?style=flat-square)](LICENSE)
+
+</div>
+
+---
+
+Instead of wrapping an external `tor.exe` or `arti.exe` child process over a double loopback hop, **TorFlow** embeds `arti-client`, `tor-circmgr`, and `tor-geoip` directly in-process and adds kernel-level circuit resilience, exit country policy control, and dual-protocol local proxying—all while strictly preserving Tor's **3-hop anonymity model** and **fail-closed** safety guarantees.
+
+---
+
+## Quick Download (Windows x64)
+
+Get the latest binaries from [**Releases**](https://github.com/Hitiyity/TorFlow/releases/latest) (all packages include `SHA256SUMS.txt`):
+
+| Package | Size | Best For |
+| --- | --- | --- |
+| **`TorFlow_2.4.1_x64-setup.exe`** | ~17 MB | **Slim Installer (Recommended)** — auto-detects Mullvad Browser or isolated Chrome/Edge with remote-DNS guard |
+| **`TorFlow_2.4.1_x64-portable.zip`** | ~25 MB | **Portable Mode** — extract & run; stores all config, logs, SQLite history & consensus cache in `TorFlowData/` |
+| **`TorFlow_2.4.1_x64-full-setup.exe`** | ~123 MB | **Full Installer** — bundles the anti-fingerprinting **Mullvad Browser** for out-of-the-box setup |
 
 ---
 
@@ -21,8 +47,6 @@ Instead of wrapping an external `tor.exe` or `arti.exe` child process over a dou
   - **SOCKS5** on `127.0.0.1:9150` and **HTTP CONNECT** on `127.0.0.1:9158` sharing the same embedded Arti engine.
   - Strict **Fail-Closed** design (never falls back to direct connections) and **Remote DNS** inside Tor.
   - One-click PowerShell proxy environment copy (`ALL_PROXY`, `HTTP_PROXY`, `HTTPS_PROXY`) for `git`, `curl`, `pip`, `npm`, and CLI workflows.
-- **Slim, Portable & Full Distribution**:
-  - **~17 MB NSIS Installer** (slim), **~25 MB Portable ZIP** (`portable.flag` or `--portable` keeps all config, logs, SQLite history, and Arti consensus cache inside `TorFlowData/` beside the executable), and an optional **~123 MB Full Installer** bundling the anti-fingerprinting **Mullvad Browser**.
 - **Desktop Polish**:
   - Bilingual UI (**English / 中文**) with instant switching.
   - Single-instance wake guard (prevents duplicate launch port conflicts).
