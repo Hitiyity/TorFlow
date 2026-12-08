@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-base text-ink antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-image: linear-gradient(180deg, #1b314a 0%, #16293e 100%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-accent/40 text-white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(139, 166, 194, 0.28);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(139, 166, 194, 0.48);
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-white/[0.08] bg-panel p-6 shadow-card;
+  }
+
+  .card-tight {
+    @apply rounded-xl border border-white/[0.07] bg-panel p-4 shadow-card transition-colors;
+  }
+
+  .card-inset {
+    @apply rounded-xl border border-white/[0.07] bg-inset/85 p-4;
+  }
+
+  .label {
+    @apply text-xs font-medium text-muted;
+  }
+
+  .value {
+    @apply mt-1.5 text-xl font-semibold tracking-tight tabular-nums text-ink;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
+      transition-all duration-150 select-none active:scale-[0.985]
+      disabled:pointer-events-none disabled:opacity-40;
+  }
+
+  .btn-sm {
+    @apply rounded-lg px-3.5 py-2 text-xs font-semibold;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-white shadow-btn-brand hover:bg-[#498FD0];
+  }
+
+  .btn-ok {
+    @apply btn bg-ok text-white shadow-btn-ok hover:bg-[#3B9A43];
+  }
+
+  .btn-danger {
+    @apply btn bg-danger text-white shadow-btn-danger hover:bg-[#CC3630];
+  }
+
+  .btn-ghost {
+    @apply btn border border-white/[0.12] bg-panel2/80 text-ink2
+      hover:border-white/[0.22] hover:bg-panel3 hover:text-white;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-white/[0.11] bg-inset/90 px-3.5 py-2.5 text-sm text-white outline-none
+      transition-colors placeholder:text-muted/65
+      hover:border-white/[0.2]
+      focus:border-accentHi focus:bg-inset focus:ring-2 focus:ring-accent/25;
+  }
+
+  select.input {
+    @apply cursor-pointer bg-inset;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold tracking-wide;
+  }
+
+  .mono {
+    @apply font-mono text-[13px] tabular-nums;
+  }
+
+  .table-head {
+    @apply text-left text-[11px] font-semibold uppercase tracking-wider text-muted;
+  }
+}

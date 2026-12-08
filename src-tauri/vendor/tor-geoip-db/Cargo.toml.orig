@@ -1,0 +1,22 @@
+[package]
+name = "tor-geoip-db"
+version = "0.1.1"
+authors = ["The Tor Project, Inc."]
+edition = "2024"
+rust-version = "1.89"
+license = "MIT OR Apache-2.0"
+homepage = "https://gitlab.torproject.org/tpo/core/arti/-/wikis/home"
+description = "Raw geoip data for use by tor-geoip"
+keywords = ["tor", "arti"]
+readme = "README.md"
+categories = ["network-programming"]
+repository = "https://gitlab.torproject.org/tpo/core/tor-geoip-db"
+
+[dependencies]
+
+[features]
+
+[dev-dependencies]
+
+[package.metadata.docs.rs]
+all-features = true

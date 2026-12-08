@@ -1,0 +1,8 @@
+node_modules/
+dist/
+**/target/
+src-tauri/resources/*.exe
+src-tauri/resources/arti/*.exe
+*.log
+.DS_Store
+Thumbs.db
