@@ -20,6 +20,24 @@ Instead of wrapping an external `tor.exe` or `arti.exe` child process over a dou
 
 ---
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/overview.jpg" alt="TorFlow Overview — Live 3-Hop Circuit Topology, Hot-Standby 0ms Ready, and 4-Hop Diagnostics" width="100%" />
+</p>
+<p align="center">
+  <em>Overview dashboard: Live 3-Hop GeoIP circuit topology (Guard → Middle → Exit), 0ms hot-standby indicator, and 4-segment link diagnostics.</em>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/exit-country-policy.jpg" alt="TorFlow Settings — Preemptive Circuits, Stream Isolation, and Embedded Tor GeoIP Exit Country Policy" width="100%" />
+</p>
+<p align="center">
+  <em>Settings: Preemptive circuit pool, per-domain stream isolation, and kernel-level Exit Country Policy powered by the embedded official Tor GeoIP database.</em>
+</p>
+
+---
+
 ## Quick Download (Windows x64)
 
 Get the latest binaries from [**Releases**](https://github.com/Hitiyity/TorFlow/releases/latest) (all packages include `SHA256SUMS.txt`):
